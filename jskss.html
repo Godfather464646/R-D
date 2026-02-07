@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Propose Day</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  overflow:hidden;
+  background: linear-gradient(135deg,#ffd6e8,#ffffff);
+  text-align:center;
+}
+
+.page{position:absolute;inset:0;display:none;padding:30px;}
+.active{display:block;animation:fade .7s}
+@keyframes fade{from{opacity:0;transform:scale(.96)}to{opacity:1}}
+
+.center{margin-top:18vh;}
+.cursive{font-family:"Brush Script MT",cursive;}
+
+.big{font-size:110px}
+.mid{font-size:90px}
+.text{font-size:60px}
+
+.btn{
+background:#ff4fa3;
+color:white;
+border:none;
+padding:26px 46px;
+font-size:36px;
+border-radius:16px;
+margin-top:30px;
+cursor:pointer;
+transition:.25s;
+}
+.btn:hover{transform:scale(1.1)}
+
+.line{
+width:260px;height:5px;margin:24px auto;border-radius:6px;
+background:linear-gradient(to right,#ff4fa3,#fff,#ff4fa3);
+}
+
+.rain span{
+position:fixed;top:-20px;font-size:22px;
+animation:fall linear infinite;opacity:.9;
+}
+@keyframes fall{to{transform:translateY(110vh)}}
+
+.ring{font-size:120px;animation:ringpop 1.6s infinite alternate;}
+@keyframes ringpop{from{transform:scale(1)}to{transform:scale(1.18)}}
+
+.letterBox{
+width:380px;height:260px;margin:30px auto;
+background:#ffb6d9;border-radius:14px;
+padding:22px;font-size:30px;
+display:flex;align-items:center;justify-content:center;
+cursor:pointer;text-align:center;
+}
+
+.small{font-size:26px;margin-top:12px}
+
+</style>
+</head>
+
+<body>
+
+<!-- hearts -->
+<div class="rain">
+<span style="left:5%;animation-duration:7s;">❤️</span>
+<span style="left:15%;animation-duration:9s;">💗</span>
+<span style="left:25%;animation-duration:8s;">❤️</span>
+<span style="left:35%;animation-duration:10s;">💗</span>
+<span style="left:45%;animation-duration:7s;">❤️</span>
+<span style="left:55%;animation-duration:9s;">💗</span>
+<span style="left:65%;animation-duration:8s;">❤️</span>
+<span style="left:75%;animation-duration:10s;">💗</span>
+<span style="left:85%;animation-duration:7s;">❤️</span>
+<span style="left:95%;animation-duration:9s;">💗</span>
+</div>
+
+<script>
+function next(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+document.getElementById("p"+n).classList.add("active")
+}
+
+function noMove(btn){
+btn.style.position="absolute"
+btn.style.left=Math.random()*60+20+"%"
+btn.style.top=Math.random()*60+20+"%"
+let yes=btn.parentElement.querySelector(".yes")
+yes.style.transform="scale(1.3)"
+}
+</script>
+
+<!-- P1 -->
+<div id="p1" class="page active">
+<div class="center">
+<div class="cursive big">Welcome ❤️</div>
+<div class="line"></div>
+<div class="text">For My Dear Khushi ❤️</div>
+
+<button class="btn" onclick="next(2)">Open ❤️</button>
+</div>
+</div>
+
+<!-- P2 -->
+<div id="p2" class="page">
+<div class="center">
+<div class="mid">Happy Propose Day ❤️</div>
+
+<br>
+
+<div class="text">This Is Special For Only Youuuu ❤️</div>
+
+<button class="btn" onclick="next(3)">Aage ❤️</button>
+</div>
+</div>
+
+<!-- P3 -->
+<div id="p3" class="page">
+<div class="center">
+<div class="text">
+Jaaneman This Ring Hold My Love From My Heart To Yours My Jaan ❤️
+</div>
+
+<br>
+
+<div class="ring">💍</div>
+
+<button class="btn" onclick="next(4)">Accha Ji ❤️</button>
+</div>
+</div>
+
+<!-- P4 -->
+<div id="p4" class="page">
+<div class="center">
+<div class="text">
+This Ring Travels All Alone Only For U My Patni ❤️
+</div>
+
+<br>
+
+<div class="text">Only For Youuuu Baccha ❤️</div>
+
+<br>
+
+<div class="ring">💍</div>
+
+<button class="btn" onclick="next(5)">Hayeeeee ❤️</button>
+</div>
+</div>
+
+<!-- P5 -->
+<div id="p5" class="page">
+<div class="center">
+<div class="text">
+This Proposal From Lucknow To Hisar From My Heart To My Second Heart ❤️
+</div>
+
+<br>
+
+<div class="text cursive">Will You Accept ❤️</div>
+
+<button class="btn" onclick="next(6)">Yes ❣️</button>
+<button class="btn" onclick="next(6)">Ji Jarur ❣️</button>
+</div>
+</div>
+
+<!-- P6 -->
+<div id="p6" class="page">
+<div class="center">
+<div class="text">
+From My Hand To Your Ring Finger Darling ❤️
+</div>
+
+<br>
+
+<div class="ring">💍</div>
+
+<br>
+
+<div class="text cursive">Hath Aage Karo ❤️</div>
+
+<button class="btn" onclick="next(7)">Hath Aage Baccha ❤️</button>
+</div>
+</div>
+
+<!-- P7 -->
+<div id="p7" class="page">
+<div class="center">
+<div class="cursive big">Will You Be My Wife ❤️</div>
+
+<br>
+
+<div class="ring">💍</div>
+
+<button class="btn yes" onclick="next(8)">Yes ❤️</button>
+<button class="btn" onclick="noMove(this)">No ❤️</button>
+</div>
+</div>
+
+<!-- P8 -->
+<div id="p8" class="page">
+<div class="center">
+<div class="mid">Hayeeeee ❤️</div>
+
+<br>
+
+<div class="mid">You Accepted</div>
+
+<br>
+
+<div class="text">Now You Are My Wife ❤️</div>
+
+<button class="btn" onclick="next(9)">Yes My Dear Husband ❤️</button>
+</div>
+</div>
+
+<!-- P9 -->
+<div id="p9" class="page">
+<div class="center">
+<div class="big">Love You Meri</div>
+<div class="big">Official Patni ❤️</div>
+
+<button class="btn" onclick="next(10)">Love You Tooo ❤️</button>
+</div>
+</div>
+
+<!-- P10 letter -->
+<div id="p10" class="page">
+<div class="center">
+<div class="cursive mid">Open Letter For U ❤️</div>
+
+<div class="letterBox"
+onclick="this.innerHTML='Tere Aangan Mein Baarat Leke Aawenge <br> Ghar Ke Sabne Mana Ke Aawenge <br> Mere Saamne Tu Aayegi Ek Din Pakka <br> Tanne Dulhan Bana Ke Le Jaawenge ❤️'">
+Click To Open ❤️
+</div>
+
+<div class="small">Click On Pink Area Baccha ❤️</div>
+
+<button class="btn" onclick="next(11)">Hayyeee ❤️</button>
+<button class="btn" onclick="next(11)">Awwwww ❣️</button>
+</div>
+</div>
+
+<!-- P11 -->
+<div id="p11" class="page">
+<div class="center">
+<div class="cursive big">Ab Final Baat ❤️</div>
+
+<button class="btn" onclick="next(12)">Kya Baccha ❣️</button>
+</div>
+</div>
+
+<!-- FINAL -->
+<div id="p12" class="page">
+<div class="center cursive">
+<div class="big">I</div>
+<div class="big">Love</div>
+<div class="big">You</div>
+<div class="big">Meri Jaaan ❤️💗</div>
+</div>
+</div>
+
+</body>
+</html>
